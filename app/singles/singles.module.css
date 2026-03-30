@@ -1,0 +1,1070 @@
+/* app/singles/singles.module.css */
+
+:global(:root) {
+  --sp-bg: #f4f6fb;
+  --sp-surface: rgba(255, 255, 255, 0.86);
+  --sp-surface-2: rgba(255, 255, 255, 0.72);
+  --sp-border: rgba(15, 23, 42, 0.10);
+  --sp-text: #0b1220;
+  --sp-muted: rgba(11, 18, 32, 0.62);
+  --sp-shadow: 0 18px 55px rgba(2, 6, 23, 0.14);
+  --sp-radius: 18px;
+}
+
+/* ====== PAGE ====== */
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 10% 12%, rgba(79, 99, 255, 0.14), transparent 60%),
+    radial-gradient(900px 520px at 86% 18%, rgba(91, 140, 255, 0.12), transparent 62%),
+    radial-gradient(900px 520px at 55% 95%, rgba(8, 145, 178, 0.08), transparent 60%),
+    var(--sp-bg);
+  color: var(--sp-text);
+}
+
+/* ====== TOPBAR ====== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+  background: rgba(244, 246, 251, 0.72);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.topbarInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--sp-text);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.brandLogo {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(79, 99, 255, 0.75), rgba(79, 99, 255, 0.18) 58%, rgba(255, 255, 255, 0) 59%),
+    radial-gradient(circle at 70% 70%, rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.10) 62%, rgba(255, 255, 255, 0) 63%),
+    rgba(11, 18, 32, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.10);
+}
+
+.brandText {
+  font-size: 1.06rem;
+}
+
+.topbarRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.loginLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: rgba(11, 18, 32, 0.82);
+  font-weight: 800;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.60);
+}
+
+.loginLink:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.chevron {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-right: 2px solid rgba(11, 18, 32, 0.65);
+  border-bottom: 2px solid rgba(11, 18, 32, 0.65);
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+/* ====== LAYOUT ====== */
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 18px 26px;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+}
+
+.sectionHeader {
+  display: grid;
+  gap: 12px;
+}
+
+.sectionTitleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.10);
+}
+
+.sectionTitleStack {
+  display: grid;
+  gap: 4px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 950;
+  letter-spacing: -0.03em;
+}
+
+.sectionSubtitle {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   CONTROLS TOP ROW (SIMÉTRICO)
+   ========================================================= */
+.controlsRow {
+  display: grid;
+  grid-template-columns: 240px 1fr 110px 210px; /* Game | Search | Button | Toggle */
+  gap: 10px;
+  align-items: center;
+}
+
+.searchBox {
+  position: relative;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.10);
+}
+
+.searchInput {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.06);
+}
+
+.searchInput:focus {
+  border-color: rgba(79, 99, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(79, 99, 255, 0.12), 0 10px 22px rgba(2, 6, 23, 0.06);
+}
+
+/* Select del game SIN padding de icono */
+.gameSelect {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(11, 18, 32, 0.88);
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.06);
+  cursor: pointer;
+}
+
+.gameSelect:focus {
+  border-color: rgba(79, 99, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(79, 99, 255, 0.12), 0 10px 22px rgba(2, 6, 23, 0.06);
+}
+
+.searchButton {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(11, 18, 32, 0.78);
+  color: #fff;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  background: rgba(11, 18, 32, 0.86);
+}
+
+.searchButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.viewToggle {
+  display: inline-flex;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.70);
+}
+
+.viewBtn {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.75);
+}
+
+.viewBtnActive {
+  background: rgba(11, 18, 32, 0.78);
+  color: #fff;
+}
+
+.sectionDivider {
+  height: 1px;
+  background: rgba(15, 23, 42, 0.10);
+}
+
+/* =========================================================
+   FILTROS AVANZADOS (ACORDEÓN)
+   ========================================================= */
+.filtersAccordion {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.06);
+  overflow: hidden;
+}
+
+.filtersSummary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+}
+
+.filtersSummary::-webkit-details-marker {
+  display: none;
+}
+
+.filtersSummaryLeft {
+  display: grid;
+  gap: 2px;
+}
+
+.filtersSummaryTitle {
+  font-weight: 950;
+  letter-spacing: -0.01em;
+  color: rgba(11, 18, 32, 0.88);
+}
+
+.filtersSummaryMeta {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: rgba(11, 18, 32, 0.60);
+}
+
+.filtersChevron {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-right: 2px solid rgba(11, 18, 32, 0.55);
+  border-bottom: 2px solid rgba(11, 18, 32, 0.55);
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+  margin-top: -2px;
+}
+
+.filtersAccordion[open] .filtersChevron {
+  transform: rotate(-135deg);
+}
+
+/* ✅ FIX REAL: más padding + grid shrink seguro */
+.filtersContent {
+  padding: 10px 16px 12px; /* más aire a la derecha */
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: grid;
+  gap: 12px;
+}
+
+.filterLabel {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.68);
+  letter-spacing: 0.01em;
+}
+
+/* ✅ CLAVE: permitir shrink dentro del grid */
+.filterGroup {
+  min-width: 0;
+}
+
+/* inputs/selects también */
+.select {
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: rgba(11, 18, 32, 0.88);
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.05);
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: rgba(79, 99, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(79, 99, 255, 0.12), 0 10px 22px rgba(2, 6, 23, 0.06);
+}
+
+/* ✅ FIX REAL: columnas con minmax para que nunca recorte el último */
+.filtersTopGrid {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1.35fr)   /* Set */
+    minmax(160px, 1fr)      /* Orden */
+    minmax(110px, 0.7fr)    /* Min */
+    minmax(110px, 0.7fr)    /* Max */
+    minmax(120px, max-content); /* Limpiar */
+  gap: 10px;
+  align-items: end;
+}
+
+/* Wrapper recomendado para el botón */
+.clearWrap {
+  justify-self: end;
+  padding-right: 2px; /* colchón */
+}
+
+/* Si no usas clearWrap, igual aplica al último elemento */
+.filtersTopGrid > :last-child {
+  justify-self: end;
+  padding-right: 2px;
+}
+
+.filtersBottomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Idiomas | Supertype */
+  gap: 12px;
+  align-items: start;
+}
+
+.priceInput {
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: rgba(11, 18, 32, 0.88);
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.05);
+}
+
+.priceInput:focus {
+  border-color: rgba(79, 99, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(79, 99, 255, 0.12), 0 10px 22px rgba(2, 6, 23, 0.06);
+}
+
+.clearBtn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.84);
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  background: rgba(255, 255, 255, 0.90);
+}
+
+.clearBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pillsWrap {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pillBtn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.72);
+  color: rgba(11, 18, 32, 0.84);
+  font-weight: 950;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillBtn:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.pillActive {
+  background: rgba(11, 18, 32, 0.82);
+  border-color: rgba(11, 18, 32, 0.22);
+  color: #fff;
+}
+
+/* Chips aplicados */
+.appliedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  max-width: 100%;
+}
+
+.appliedLabel {
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.70);
+  font-size: 0.86rem;
+}
+
+/* ✅ FIX chips: que no se corten por overflow */
+.appliedChips {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.78);
+  color: rgba(11, 18, 32, 0.84);
+  font-weight: 900;
+  font-size: 0.86rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.90);
+}
+
+.chipX {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.75);
+  color: rgba(11, 18, 32, 0.75);
+  font-weight: 950;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* ===== Notices ===== */
+.noticeError {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 63, 94, 0.24);
+  background: rgba(244, 63, 94, 0.10);
+  color: rgba(190, 18, 60, 0.95);
+  font-weight: 800;
+}
+
+.noticeMuted {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.65);
+  color: rgba(11, 18, 32, 0.70);
+  font-weight: 700;
+}
+
+/* ===== GRID ===== */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.singleCard {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.08);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+
+.singleCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 99, 255, 0.22);
+  box-shadow: 0 18px 46px rgba(2, 6, 23, 0.12);
+}
+
+.singleImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.singleImageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+}
+
+/* Overlay idiomas (SOLO GRID) */
+.langOverlay {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 20px);
+  z-index: 3;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(11, 18, 32, 0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.22);
+}
+
+.langPill {
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* colores por idioma */
+.badgeEN { background: rgba(79, 99, 255, 0.55); }
+.badgeES { background: rgba(8, 145, 178, 0.55); }
+.badgePT { background: rgba(34, 197, 94, 0.55); }
+.badgeJP { background: rgba(244, 63, 94, 0.55); }
+.badgeKR { background: rgba(168, 85, 247, 0.55); }
+
+.badgeOther {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.singleBody {
+  display: grid;
+  gap: 6px;
+  padding: 0 2px 2px;
+}
+
+.singleName {
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.3em;
+}
+
+.singleMeta {
+  color: rgba(11, 18, 32, 0.62);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: -2px;
+}
+
+.singleBottomRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.singlePrice {
+  font-weight: 950;
+  font-size: 1.06rem;
+  color: rgba(11, 18, 32, 0.92);
+}
+
+.pricePrefix {
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.72);
+  margin-right: 6px;
+}
+
+.singleActions {
+  margin-top: 6px;
+}
+
+.primaryBtn {
+  width: 100%;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(11, 18, 32, 0.82);
+  color: #fff;
+  font-weight: 950;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.10);
+}
+
+.primaryBtn:hover {
+  background: rgba(11, 18, 32, 0.90);
+}
+
+/* =========================================================
+   LISTA (TABLA PRO) — NUEVO MARKUP + COMPAT CON MARKUP VIEJO
+   ========================================================= */
+
+/* Header tipo tabla */
+.listHeader {
+  display: grid;
+  grid-template-columns: 76px 1fr 220px 160px 140px; /* Img | Nombre | Idiomas | Precio | Acción */
+  gap: 12px;
+  align-items: center;
+  padding: 6px 12px;
+  color: rgba(11, 18, 32, 0.55);
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+}
+
+.listHeader > div {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.listRowTable {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.05);
+
+  display: grid;
+  grid-template-columns: 76px 1fr 220px 160px 140px;
+  gap: 12px;
+  align-items: center;
+
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.listRowTable:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 99, 255, 0.18);
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.08);
+}
+
+/* Imagen más compacta */
+.listRowTable .thumbWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+
+/* Main */
+.listCellMain {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.listCellMain .listName {
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.listCellMain .listMeta {
+  color: rgba(11, 18, 32, 0.55);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+/* Idiomas: celda real */
+.listLangCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.listLangPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.70);
+}
+
+.listLangPill .langPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.74rem;
+  font-weight: 950;
+}
+
+/* Precio */
+.listPriceCell {
+  text-align: right;
+  font-weight: 950;
+  font-size: 1.02rem;
+  color: rgba(11, 18, 32, 0.92);
+  white-space: nowrap;
+}
+
+/* Acción */
+.listActionsCell {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.secondaryBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.86);
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Thumb (base) */
+.thumbWrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* IMPORTANTE: si aún existe overlay en list por markup viejo, lo apagamos */
+.thumbWrap .langOverlay {
+  display: none !important;
+}
+
+/* =========================================================
+   LIST (MARKUP VIEJO) — mejorado para que no sea asqueroso
+   ========================================================= */
+.listRow {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.05);
+
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 12px;
+  align-items: center;
+
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.listRow:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 99, 255, 0.18);
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.08);
+}
+
+/* hacemos el thumb más chico también en markup viejo */
+.listRow .thumbWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.listMain {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.listMain .listName {
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.listMain .listMeta {
+  color: rgba(11, 18, 32, 0.55);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.listRight {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+
+.listPrice {
+  font-weight: 950;
+  font-size: 1.02rem;
+  white-space: nowrap;
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  align-items: center;
+}
+
+.pageBtn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.84);
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.pageBtn:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.pageBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pageInfo {
+  color: rgba(11, 18, 32, 0.72);
+  font-weight: 800;
+}
+
+/* ===== Skeleton ===== */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.0),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.0)
+  );
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .controlsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+
+  .viewToggle {
+    width: 100%;
+  }
+
+  .viewBtn {
+    flex: 1;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* tabla -> móvil */
+  .listHeader {
+    display: none;
+  }
+
+  .listRowTable {
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+  }
+
+  .listLangCell,
+  .listPriceCell,
+  .listActionsCell {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .listPriceCell {
+    text-align: left;
+  }
+
+  .listActionsCell {
+    justify-content: flex-start;
+  }
+
+  .listRow {
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+  }
+
+  .listRight {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .filtersTopGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtersBottomGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page :global(*) {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Top grid: ahora 4 columnas */
+.filtersTopGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr auto; /* Set | Orden | Precio (Min+Max) | Limpiar */
+  gap: 10px;
+  align-items: end;
+}
+
+/* Min + Max con aire */
+.priceRange {
+  display: flex;
+  gap: 10px;
+}
+
+.priceRange .priceInput {
+  flex: 1;
+  min-width: 0;
+}

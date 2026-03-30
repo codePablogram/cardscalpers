@@ -1,0 +1,371 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fondo general Single Planet */
+html,
+body {
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  background: radial-gradient(circle at center, #0a1930 0%, #01040a 100%) !important;
+  background-color: #01040a !important;
+  color: #ffffff !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  overflow-x: hidden !important;
+}
+
+/* ========= PÁGINA LOGIN ADMIN ========= */
+
+.sp-login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Logo arriba, bien separado de la card */
+.sp-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.75rem; /* <-- separación logo / caja */
+}
+
+.sp-logo-ring {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 12px;
+  background: radial-gradient(circle at center, #052a5c 0%, #020817 80%);
+  box-shadow:
+    0 0 30px rgba(0, 136, 255, 0.45),
+    0 0 60px rgba(0, 136, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-logo-ring img {
+  display: block;
+  border-radius: 999px;
+}
+
+/* Card del login */
+.sp-login-card {
+  background: rgba(8, 16, 40, 0.95);
+  border-radius: 24px;
+  min-width: 360px;
+  max-width: 420px;
+  border: 1px solid rgba(0, 120, 255, 0.22);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(0, 120, 255, 0.25);
+}
+
+/* Títulos y textos */
+.sp-login-title {
+  font-weight: 600;
+}
+
+.sp-login-subtitle {
+  font-size: 0.85rem;
+}
+
+/* Botón principal */
+.sp-login-btn {
+  background: #1e90ff;
+  border: none;
+  font-weight: 600;
+}
+
+.sp-login-btn:hover {
+  background: #3da0ff;
+}
+
+/* Responsive: en pantallas chicas achicamos un poco la card */
+@media (max-width: 480px) {
+  .sp-login-card {
+    min-width: 100%;
+  }
+
+  .sp-logo-ring {
+    width: 170px;
+    height: 170px;
+  }
+}
+/* ====== ADMIN CATALOG ====== */
+
+.admin-catalog-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+}
+
+.admin-catalog-header-text {
+  font-size: 0.9rem;
+}
+
+.admin-catalog-stat-card {
+  min-width: 130px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.9));
+}
+
+.admin-catalog-stat-card--green {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(15, 23, 42, 0.9));
+}
+
+.admin-catalog-stat-label {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.admin-catalog-stat-value {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* filtros card */
+
+.admin-catalog-filters-card {
+  border-radius: 18px;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+}
+
+/* buscador */
+
+.admin-catalog-search-addon {
+  background: #020617;
+  color: #94a3b8;
+  border: 0;
+}
+
+.admin-catalog-search-input {
+  background: #020617;
+  color: #e5e7eb;
+  border: 0;
+  box-shadow: none;
+}
+
+.admin-catalog-search-input::placeholder {
+  color: #64748b;
+}
+
+/* selects e inputs filtros */
+
+.admin-catalog-filter-input,
+.admin-catalog-filter-select {
+  background: #020617;
+  color: #e5e7eb;
+  border-color: #1f2937;
+}
+
+.admin-catalog-filter-input::placeholder {
+  color: #64748b;
+}
+
+.admin-catalog-results-pill {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #e5e7eb;
+}
+
+.admin-catalog-test-sale-alert {
+  font-size: 0.8rem;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #e5e7eb;
+}
+
+/* tabla */
+
+.admin-catalog-table-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #020617;
+}
+
+.admin-catalog-table thead {
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.95),
+    rgba(15, 23, 42, 0.85)
+  );
+}
+
+.admin-catalog-col-card {
+  width: 80px;
+}
+
+.admin-catalog-col-actions {
+  width: 130px;
+}
+
+/* celdas */
+
+.admin-catalog-card-image {
+  width: 48px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.admin-catalog-badge-lang {
+  background: rgba(148, 163, 184, 0.15);
+  color: #e5e7eb;
+  font-size: 0.7rem;
+}
+
+.admin-catalog-badge-cond {
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  font-size: 0.7rem;
+}
+
+.admin-catalog-badge-sold {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  font-size: 0.7rem;
+}
+
+/* botón editar */
+
+.admin-catalog-edit-btn {
+  background: #111827;
+  color: #e5e7eb;
+  border: 1px solid #1f2937;
+  font-size: 0.8rem;
+  padding-inline: 0.75rem;
+}
+
+/* modal edición */
+
+.admin-catalog-modal {
+  background: #020617;
+}
+
+.admin-catalog-modal-input,
+.admin-catalog-modal-select {
+  background: #020617;
+  color: #e5e7eb;
+  border-color: #1f2937;
+}
+
+/* cantidad de resultados */
+
+.admin-catalog-filters-label {
+  font-size: 0.8rem;
+}
+/* ====== ADMIN CATALOG - CARRITO ====== */
+
+.admin-catalog-cart-wrapper {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+/* Botón flotante de carrito */
+.admin-catalog-cart-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: radial-gradient(circle at top, #111827 0%, #020617 70%);
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+.admin-catalog-cart-button:hover {
+  background: radial-gradient(circle at top, #1f2937 0%, #020617 70%);
+}
+
+.admin-catalog-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #22c55e;
+  color: #020617;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.admin-catalog-cart-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #f9fafb;
+  font-size: 0.8rem;
+  padding-inline: 0.6rem;
+  border-radius: 9999px;
+}
+
+.admin-catalog-cart-add-btn:hover:not(:disabled) {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.admin-catalog-cart-add-btn:disabled {
+  background: #111827;
+  border-color: #1f2937;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.admin-catalog-cart-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #f9fafb;
+  font-size: 0.8rem;
+  padding-inline: 0.6rem;
+  border-radius: 9999px;
+}
+
+.admin-catalog-cart-add-btn:hover:not(:disabled) {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.admin-catalog-cart-add-btn:disabled {
+  background: #111827;
+  border-color: #1f2937;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.7;
+}

@@ -1,0 +1,355 @@
+/* app/events/[id]/event-detail.module.css */
+
+:global(:root) {
+  --sp-bg: #f4f6fb;
+  --sp-text: #0b1220;
+  --sp-muted: rgba(11, 18, 32, 0.62);
+
+  --sp-card: rgba(255, 255, 255, 0.86);
+  --sp-card2: rgba(255, 255, 255, 0.72);
+  --sp-border: rgba(15, 23, 42, 0.10);
+
+  --sp-accent: rgba(79, 99, 255, 0.95);
+  --sp-accent2: rgba(8, 145, 178, 0.9);
+  --sp-shadow: 0 14px 34px rgba(2, 6, 23, 0.08);
+}
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 10% 12%, rgba(79, 99, 255, 0.14), transparent 60%),
+    radial-gradient(900px 520px at 86% 18%, rgba(91, 140, 255, 0.12), transparent 62%),
+    radial-gradient(900px 520px at 55% 95%, rgba(8, 145, 178, 0.08), transparent 60%),
+    var(--sp-bg);
+  color: var(--sp-text);
+}
+
+/* ===== topbar ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+  background: rgba(244, 246, 251, 0.72);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.topbarInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--sp-text);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.brandLogo {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(79, 99, 255, 0.75), rgba(79, 99, 255, 0.18) 58%, rgba(255, 255, 255, 0) 59%),
+    radial-gradient(circle at 70% 70%, rgba(8, 145, 178, 0.45), rgba(8, 145, 178, 0.10) 62%, rgba(255, 255, 255, 0) 63%),
+    rgba(11, 18, 32, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.10);
+}
+
+.brandText {
+  font-size: 1.06rem;
+}
+
+.topbarRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.82);
+  font-weight: 900;
+  font-size: 0.86rem;
+}
+
+/* ===== layout ===== */
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 18px 26px;
+}
+
+.backRow {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.backBtn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.86);
+  font-weight: 950;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.cardPanel,
+.infoPanel {
+  border-radius: 18px;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-card);
+  box-shadow: var(--sp-shadow);
+  overflow: hidden;
+}
+
+.cardPanel {
+  padding: 12px;
+}
+
+.cardMedia {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+.cardImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cardImgPlaceholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.infoPanel {
+  padding: 14px;
+}
+
+/* ===== title + right meta row (similar a price row) ===== */
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 950;
+  letter-spacing: -0.03em;
+}
+
+.priceTop {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.pricePrefix {
+  color: rgba(11, 18, 32, 0.72);
+  font-weight: 900;
+}
+
+.priceValue {
+  font-size: 1.75rem;
+  font-weight: 950;
+  color: rgba(11, 18, 32, 0.92);
+}
+
+.metaRow {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.metaPill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.80);
+  font-size: 0.86rem;
+}
+
+.smallMeta {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+  color: rgba(11, 18, 32, 0.72);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.smallMeta strong {
+  color: rgba(11, 18, 32, 0.88);
+  font-weight: 950;
+}
+
+/* ===== description box ===== */
+.descriptionBox {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.70);
+  padding: 12px 12px;
+}
+
+.descriptionTitle {
+  font-weight: 950;
+  color: rgba(11, 18, 32, 0.88);
+  margin-bottom: 8px;
+}
+
+/* scroll interno para descripciones largas (sin romper el layout) */
+.descriptionContent {
+  max-height: 260px;
+  overflow: auto;
+  padding-right: 8px;
+  color: rgba(11, 18, 32, 0.82);
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.descriptionContent::-webkit-scrollbar {
+  width: 10px;
+}
+
+.descriptionContent::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 999px;
+}
+
+.descriptionContent::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 999px;
+}
+
+/* CTA row */
+.ctaRow {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  cursor: pointer;
+  font-weight: 950;
+  color: white;
+  background:
+    radial-gradient(120% 120% at 20% 20%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(135deg, var(--sp-accent), var(--sp-accent2));
+  box-shadow: 0 12px 26px rgba(2, 6, 23, 0.12);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-1px);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondaryBtn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.70);
+  color: rgba(11, 18, 32, 0.86);
+  font-weight: 950;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* “Próximamente” box tipo detalle */
+.tableWrap {
+  margin-top: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: var(--sp-card2);
+  padding: 12px;
+}
+
+.noticeMuted {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(255, 255, 255, 0.65);
+  color: rgba(11, 18, 32, 0.70);
+  font-weight: 800;
+}
+
+.noticeError {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 63, 94, 0.24);
+  background: rgba(244, 63, 94, 0.10);
+  color: rgba(190, 18, 60, 0.95);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
